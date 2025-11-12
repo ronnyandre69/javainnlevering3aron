@@ -3,48 +3,62 @@ package no.hvl.dat100.oppgave3;
 import no.hvl.dat100.common.TODO;
 import no.hvl.dat100.oppgave1.*;
 
-public class Blogg {
+public class  Blogg {
 
-	// TODO: objektvariable 
+	private Innlegg[] innleggtabell;
+    private int nesteledig;
 
 	public Blogg() {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		this.innleggtabell = new Innlegg[20];
+        this.nesteledig = 0;
 	}
 
 	public Blogg(int lengde) {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		this.innleggtabell = new Innlegg[lengde];
+        this.nesteledig = 0;
 	}
 
-	public int getAntall() {
-		throw new UnsupportedOperationException(TODO.method());
-	}
+	public int getAntall() { return nesteledig; }
 	
-	public Innlegg[] getSamling() {
-		throw new UnsupportedOperationException(TODO.method());
-
-	}
+	public Innlegg[] getSamling() { return innleggtabell; }
 	
 	public int finnInnlegg(Innlegg innlegg) {
+        for ( int i = 0; i < nesteledig; i++) {
+            if (innleggtabell[i].erLik(innlegg)) {
+                return i;
+            }
+         }
+        return -1;
+    }
 
-		throw new UnsupportedOperationException(TODO.method());
-	}
 
 	public boolean finnes(Innlegg innlegg) {
-		throw new UnsupportedOperationException(TODO.method());
-	}
+        if (this.finnInnlegg(innlegg) >= 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
-	public boolean ledigPlass() {
-		throw new UnsupportedOperationException(TODO.method());
-
-	}
+	public boolean ledigPlass() { return nesteledig < innleggtabell.length; }
 	
 	public boolean leggTil(Innlegg innlegg) {
-
-		throw new UnsupportedOperationException(TODO.method());
+        if (!finnes(innlegg) && ledigPlass() && innlegg != null) {
+            innleggtabell[nesteledig] = innlegg;
+            nesteledig++;
+            return true;
+        }
+        return false;
 	}
 	
 	public String toString() {
-		throw new UnsupportedOperationException(TODO.method());
+    String out = "" + nesteledig + "\n";
+    for (Innlegg innlegg : this.innleggtabell) {
+        if (innlegg != null) {
+            out += innlegg.toString().trim() + "\n";
+        }
+    }
+    return out;
 	}
 
 	// valgfrie oppgaver nedenfor
